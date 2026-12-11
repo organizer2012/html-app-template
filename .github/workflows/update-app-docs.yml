@@ -1,0 +1,34 @@
+name: Update app documentation
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - index.html
+  workflow_dispatch:
+    inputs:
+      doc_base:
+        description: Commit before the index.html change
+        required: true
+        type: string
+      doc_head:
+        description: Commit containing the index.html change
+        required: true
+        type: string
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+
+jobs:
+  update-documentation:
+    uses: organizer2012/app-workflow-templates/.github/workflows/update-app-docs.yml@main
+    with:
+      doc_base: ${{ inputs.doc_base || github.event.before }}
+      doc_head: ${{ inputs.doc_head || github.sha }}
+      validation_workflow: validate-pages-pr.yml
+      base_branch: main
+    secrets:
+      COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}

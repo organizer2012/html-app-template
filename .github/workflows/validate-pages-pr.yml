@@ -1,0 +1,45 @@
+name: Validate Pages build
+
+on:
+  pull_request_target:
+    branches:
+      - main
+    paths:
+      - index.html
+      - README.md
+      - CHANGELOG.md
+      - _config.yml
+      - Gemfile
+      - Gemfile.lock
+      - .github/workflows/**
+  workflow_dispatch:
+    inputs:
+      pr_branch:
+        description: Branch of the pull request to validate
+        required: true
+        type: string
+      pr_sha:
+        description: Exact pull request commit to validate
+        required: true
+        type: string
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+
+jobs:
+  validate-pages:
+    uses: organizer2012/app-workflow-templates/.github/workflows/validate-pages-pr.yml@main
+    with:
+      pr_branch: ${{ inputs.pr_branch || github.event.pull_request.head.ref }}
+      pr_sha: ${{ inputs.pr_sha || github.event.pull_request.head.sha }}
+      base_branch: main
+      merge_rules: |
+        docs/auto-update-|README.md
+        docs/auto-update-|CHANGELOG.md
+        drive-import-|index.html
+      post_merge_branch_prefix: drive-import-
+      post_merge_workflow: update-app-docs.yml
+      post_merge_base_input: doc_base
+      post_merge_head_input: doc_head
