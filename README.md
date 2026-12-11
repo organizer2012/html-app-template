@@ -16,11 +16,12 @@ Eine browserbasierte HTML-Anwendung, veröffentlicht mit GitHub Pages.
 1. Erstelle mit **Use this template** ein neues Repository unter der passenden Organisation.
 2. Ersetze Projektname und gegebenenfalls Repositoryname in `README.md`, `index.html` und den HTML-Metadaten.
 3. Füge die App in `index.html` ein und pushe den ersten Stand nach `main`.
-4. Aktiviere unter **Settings → Pages** die Veröffentlichung von `main` aus `/(root)`.
-5. Unter **Settings → Actions → General** GitHub Actions aktivieren. Wenn GitHub die automatische Erstellung oder den Merge von PRs blockiert, **Allow GitHub Actions to create and approve pull requests** aktivieren.
-6. Lege das Repository-Secret `COPILOT_GITHUB_TOKEN` an, damit die Doku-Automation README und Changelog aktualisieren kann.
-7. Prüfe, dass Actions-Richtlinien `pull_request_target` für `.github/workflows/validate-pages-pr.yml` im neuen öffentlichen Repository zulassen. Einschränkungen auf Organisationsebene können zusätzliche Freigabe erfordern.
-8. Für Drive-Importe: Script Properties und `TARGETS` in `apps-script/Code.gs.template` wie in [`apps-script/README.md`](apps-script/README.md) beschrieben einrichten.
+4. Schütze `main` mit einem aktiven Branch-Ruleset: Ziel `refs/heads/main`, PR vor jedem Merge verlangen, Löschen und Force-Pushes verhindern. Für die automatischen PR-Merges keine Review-Anzahl festlegen. Dieses Minimalruleset verlangt keine Statuschecks; die Pipeline blockiert ihren automatischen Merge bei Fehlschlag, aber Personen mit Schreibrechten können PRs manuell mergen. Rulesets werden beim Erstellen aus einem Template **nicht** übernommen und müssen in jedem neuen Repository separat eingerichtet werden.
+5. Aktiviere unter **Settings → Pages** die Veröffentlichung von `main` aus `/(root)`.
+6. Unter **Settings → Actions → General** GitHub Actions aktivieren. Wenn GitHub die automatische Erstellung oder den Merge von PRs blockiert, **Allow GitHub Actions to create and approve pull requests** aktivieren.
+7. Lege das Repository-Secret `COPILOT_GITHUB_TOKEN` an, damit die Doku-Automation README und Changelog aktualisieren kann.
+8. Prüfe, dass Actions-Richtlinien `pull_request_target` für `.github/workflows/validate-pages-pr.yml` im neuen öffentlichen Repository zulassen. Einschränkungen auf Organisationsebene können zusätzliche Freigabe erfordern.
+9. Für Drive-Importe: Script Properties und `TARGETS` in `apps-script/Code.gs.template` wie in [`apps-script/README.md`](apps-script/README.md) beschrieben einrichten.
 
 Die Pages-URL lautet üblicherweise `https://{{GITHUB_OWNER}}.github.io/{{REPO_NAME}}/`.
 
